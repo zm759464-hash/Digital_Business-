@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081a33">
+  <meta name="description" content="ဒေါ်အေးသဇင် Digital Business Card">
+  <title>ဒေါ်အေးသဇင် | Digital Business Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bokeh-bg" aria-hidden="true">
+    <span class="bokeh bokeh-one"></span>
+    <span class="bokeh bokeh-two"></span>
+    <span class="bokeh bokeh-three"></span>
+    <span class="bokeh bokeh-four"></span>
+    <span class="bokeh bokeh-five"></span>
+  </div>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
+  </button>
+  <div class="utility-controls" aria-label="Display controls">
+    <button id="themeToggle" class="utility-button" type="button" aria-label="Switch theme" title="Switch theme">
+      <svg class="theme-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      <svg class="theme-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+    </button>
+    <button id="languageToggle" class="utility-button language-button" type="button" aria-label="Switch language">
+      <span class="lang-my">မြန်မာ</span><span class="lang-divider">/</span><span class="lang-en">EN</span>
+    </button>
+  </div>
+  <div class="page-shell">
+    <main class="card" aria-label="Digital business card">
+      <section class="profile-section">
+        <div class="profile-frame">
+          <img id="profileImage" src="profile.png" alt="ဒေါ်အေးသဇင်ဓာတ်ပုံ" width="146" height="146" decoding="async">
+        </div>
+        <p class="role-badge" data-i18n="roleBadge">Primary Teacher</p>
+        <h1 data-i18n="name">ဒေါ်အေးသဇင်</h1>
+        <p class="credentials" data-i18n="credentials">မူလတန်းပြ · B.Sc (Bio Chemistry)</p>
+        <p class="school" data-i18n="school">ထ(ခွဲ)လ(၈) မရမ်းကုန်း</p>
+
+        <div class="subject-pill" aria-label="သင်ကြားသည့် ဘာသာရပ်များ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5v2Z"/><path d="M8 7h8M8 11h6"/></svg>
+          <span data-i18n="subjectLabel">သင်ကြားသည့် ဘာသာရပ်များ</span>
+          <strong data-i18n="subject">ဘာသာစုံ</strong>
+        </div>
+      </section>
+
+      <blockquote class="quote">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p data-i18n="quote">ပညာသည် မိမိဘဝကို တည်ဆောက်ပေးသော အုတ်မြစ်ဖြစ်ပြီး အောင်မြင်မှုဆီသို့ ပို့ဆောင်ပေးသော လမ်းပြကြယ်တစ်ပွင့် ဖြစ်သည်။</p>
+      </blockquote>
+
+      <nav class="contact-grid" aria-label="ဆက်သွယ်ရန်">
+        <div class="contact-row">
+        <a class="contact-link phone" href="tel:0942100916" aria-label="ဖုန်းခေါ်ရန် 0942100916">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92Z"/></svg>
+          </span>
+          <span><small data-i18n="phoneLabel">ဖုန်း</small><strong>0942100916</strong></span>
+        </a>
+        <button class="copy-button" type="button" data-copy="0942100916" aria-label="Copy phone number" title="Copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        </div>
+
+        <a class="contact-link viber" href="viber://chat?number=%2B95942100916" aria-label="Viber ဖြင့် စာပို့ရန်">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.9 11.9 0 0 0 12.02 0C5.39 0 0 5.39 0 12.02c0 2.12.55 4.19 1.6 6.02L.55 22.58l4.66-1.22a11.95 11.95 0 0 0 6.81 2.12h.01C18.66 23.48 24 18.09 24 11.47c0-3.18-1.24-6.17-3.48-7.99Z"/><path d="M17.3 14.3c-.25-.13-1.5-.74-1.73-.83-.23-.09-.4-.13-.57.13-.17.25-.65.82-.8.99-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.49-1.41-1.74-.15-.25-.02-.38.11-.51.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.09-.17.04-.32-.02-.44-.06-.13-.57-1.37-.78-1.88-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.13.17 1.77 2.71 4.29 3.8.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.5-.61 1.71-1.2.21-.59.21-1.1.15-1.21-.06-.12-.23-.18-.48-.31Z"/></svg>
+          </span>
+          <span><small>Viber</small><strong>0942100916</strong></span>
+        </a>
+
+        <a class="contact-link telegram" href="https://t.me/Ayethazin2027" target="_blank" rel="noopener noreferrer" aria-label="Telegram သို့ သွားရန်">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21.8 2.2 2.7 9.7c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.6-1.5Zm-5.2 4.7-9.2 8.4-.4 3.2-1.8-5.5 11.4-6.1Z"/></svg>
+          </span>
+          <span><small>Telegram</small><strong>@Ayethazin2027</strong></span>
+        </a>
+
+        <div class="contact-row">
+        <a class="contact-link email" href="mailto:tz61778@gmail.com" aria-label="အီးမေးလ်ပို့ရန်">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          </span>
+          <span><small>Email</small><strong>tz61778@gmail.com</strong></span>
+        </a>
+        <button class="copy-button" type="button" data-copy="tz61778@gmail.com" aria-label="Copy email address" title="Copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        </div>
+
+        <a class="contact-link address" href="https://www.google.com/maps/search/?api=1&amp;query=%E1%80%91(%E1%80%81%E1%80%BD%E1%80%B2)%E1%80%9C(%E1%81%88)%20%E1%80%99%E1%80%9B%E1%80%99%E1%80%BA%E1%80%B8%E1%80%80%E1%80%AF%E1%80%94%E1%80%BA%E1%80%B8" target="_blank" rel="noopener noreferrer" aria-label="Google Map တွင် လိပ်စာဖွင့်ရန်">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <span><small data-i18n="addressLabel">လိပ်စာ</small><strong data-i18n="school">ထ(ခွဲ)လ(၈) မရမ်းကုန်း</strong></span>
+        </a>
+      </nav>
+
+      <section class="gallery-section" aria-labelledby="galleryTitle">
+        <div class="section-heading">
+          <span></span>
+          <h2 id="galleryTitle" data-i18n="galleryTitle">အမှတ်တရ ပုံရိပ်များ</h2>
+          <span></span>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <button class="gallery-item" type="button" data-index="0" aria-label="ပုံ ၁ ကြည့်ရန်"><img src="photo1.png" alt="အမှတ်တရ ပုံ ၁" width="800" height="600" loading="lazy" decoding="async"></button>
+          <button class="gallery-item" type="button" data-index="1" aria-label="ပုံ ၂ ကြည့်ရန်"><img src="photo2.png" alt="အမှတ်တရ ပုံ ၂" width="800" height="600" loading="lazy" decoding="async"></button>
+          <button class="gallery-item" type="button" data-index="2" aria-label="ပုံ ၃ ကြည့်ရန်"><img src="photo3.png" alt="အမှတ်တရ ပုံ ၃" width="800" height="600" loading="lazy" decoding="async"></button>
+          <button class="gallery-item" type="button" data-index="3" aria-label="ပုံ ၄ ကြည့်ရန်"><img src="photo4.png" alt="အမှတ်တရ ပုံ ၄" width="800" height="600" loading="lazy" decoding="async"></button>
+          <button class="gallery-item" type="button" data-index="4" aria-label="ပုံ ၅ ကြည့်ရန်"><img src="photo5.png" alt="အမှတ်တရ ပုံ ၅" width="800" height="600" loading="lazy" decoding="async"></button>
+          <button class="gallery-item" type="button" data-index="5" aria-label="ပုံ ၆ ကြည့်ရန်"><img src="photo6.png" alt="အမှတ်တရ ပုံ ၆" width="800" height="600" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+
+      <footer class="card-actions">
+        <button id="saveContact" class="action-button primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span data-i18n="saveContact">Save Contact</span>
+        </button>
+        <button id="showQr" class="action-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 21h3v-3"/></svg>
+          <span data-i18n="showQr">Show QR Code</span>
+        </button>
+        <button id="shareLink" class="action-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+          <span data-i18n="share">Share</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <div id="lightbox" class="modal lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" hidden>
+    <button class="modal-close" type="button" aria-label="ပိတ်ရန်">×</button>
+    <button class="lightbox-arrow prev" type="button" aria-label="Previous image">‹</button>
+    <figure><img id="lightboxImage" src="" alt=""></figure>
+    <button class="lightbox-arrow next" type="button" aria-label="Next image">›</button>
+  </div>
+
+  <div id="qrModal" class="modal qr-modal" role="dialog" aria-modal="true" aria-label="Website QR Code" hidden>
+    <div class="qr-dialog">
+      <button class="modal-close qr-close" type="button" aria-label="ပိတ်ရန်">×</button>
+      <h2 data-i18n="qrTitle">Website QR Code</h2>
+      <p data-i18n="qrDescription">Scan to open this website</p>
+      <div id="qrCode" class="qr-code">
+        <img id="qrImage" alt="Current website QR code">
+      </div>
+      <small id="qrUrl"></small>
+      <button id="downloadQr" class="download-button" type="button" data-i18n="downloadQr">Download QR</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
