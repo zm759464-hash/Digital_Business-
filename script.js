@@ -235,7 +235,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const source = galleryImages[currentIndex];
     lightboxImage.src = source.dataset.fallback ? source.src : source.getAttribute("src");
     lightboxImage.alt = source.alt;
+    lightbox.classList.remove("is-opening");
     openModal(lightbox);
+    void lightbox.offsetWidth;
+    lightbox.classList.add("is-opening");
   }
 
   galleryItems.forEach((item) => {
@@ -276,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("showQr").addEventListener("click", () => {
-    const currentUrl = window.location.href;
+    const currentUrl = "https://daw-aye-thazin.vercel.app";
     qrUrl.textContent = currentUrl;
     qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=224x224&margin=4&data=${encodeURIComponent(currentUrl)}`;
     openModal(qrModal);

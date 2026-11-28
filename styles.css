@@ -697,15 +697,15 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 0;
 }
 
 .lightbox figure {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 50vw;
+  top: 50vh;
   transform: translate(-50%, -50%);
-  width: min(90vw, calc(100vw - 112px));
+  width: min(90vw, calc(100vw - 144px));
   height: 85vh;
   margin: 0;
   display: grid;
@@ -715,12 +715,27 @@ p {
 .lightbox figure img {
   width: auto;
   height: auto;
-  max-width: 90vw;
+  max-width: 100%;
   max-height: 85vh;
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0,0,0,.45);
   object-fit: contain;
   object-position: top center;
+}
+
+.lightbox.is-opening figure img {
+  animation: lightboxImageIn .42s cubic-bezier(.2,.72,.28,1) both;
+}
+
+@keyframes lightboxImageIn {
+  from {
+    opacity: 0;
+    transform: scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .lightbox-arrow {
@@ -1120,8 +1135,18 @@ body[data-theme="light"] .card {
   }
 
   .utility-controls {
-    top: 8px;
-    right: 8px;
+    top: 0;
+    right: 0;
+    left: 0;
+    min-height: 54px;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 8px;
+    background: rgba(23,8,23,.9);
+    border-bottom: 1px solid rgba(239,193,200,.22);
+    box-shadow: 0 8px 22px rgba(23,8,23,.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   .utility-button {
@@ -1153,6 +1178,14 @@ body[data-theme="light"] .card {
 
   .back-to-top {
     display: grid;
+  }
+
+  .lightbox-arrow.prev {
+    left: 8px;
+  }
+
+  .lightbox-arrow.next {
+    right: 8px;
   }
 }
 
