@@ -7,7 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const qrModal = document.getElementById("qrModal");
   const qrImage = document.getElementById("qrImage");
   const qrUrl = document.getElementById("qrUrl");
+  const quote = document.querySelector(".quote");
+  const quoteCopy = document.querySelector(".quote-copy");
   let currentIndex = 0;
+  let quoteTimer;
+  let quoteAnimationId = 0;
 
   const translations = {
     my: {
@@ -58,13 +62,67 @@ document.addEventListener("DOMContentLoaded", () => {
     document.documentElement.lang = language === "en" ? "en" : "my";
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
-      if (translations[language][key]) element.textContent = translations[language][key];
+      if (key !== "quote" && translations[language][key]) {
+        element.textContent = translations[language][key];
+      }
     });
+    animateQuoteText(translations[language].quote, language);
     document.getElementById("languageToggle").setAttribute(
       "aria-label",
       language === "en" ? "Switch to Myanmar" : "Switch to English"
     );
     localStorage.setItem("dbc-language", language);
+  }
+
+  function splitGraphemes(text) {
+    if (typeof Intl.Segmenter === "function") {
+      return [...new Intl.Segmenter(document.documentElement.lang, { granularity: "grapheme" }).segment(text)]
+        .map((part) => part.segment);
+    }
+    return text.match(/\P{M}\p{M}*/gu) || Array.from(text);
+  }
+
+  function animateQuoteText(text, language) {
+    quoteAnimationId += 1;
+    const animationId = quoteAnimationId;
+    clearTimeout(quoteTimer);
+    quote.classList.remove("is-erasing");
+    quoteCopy.classList.remove("is-erasing");
+    quoteCopy.textContent = "";
+    quote.setAttribute("aria-label", text);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      quoteCopy.textContent = text;
+      return;
+    }
+
+    const graphemes = splitGraphemes(text);
+    let index = 0;
+
+    function typeNextGrapheme() {
+      if (animationId !== quoteAnimationId) return;
+      if (index < graphemes.length) {
+        quoteCopy.textContent += graphemes[index++];
+        quoteTimer = setTimeout(typeNextGrapheme, language === "my" ? 48 : 38);
+        return;
+      }
+
+      quoteTimer = setTimeout(() => {
+        if (animationId !== quoteAnimationId) return;
+        quoteCopy.classList.add("is-erasing");
+        quote.classList.add("is-erasing");
+        quoteTimer = setTimeout(() => {
+          if (animationId !== quoteAnimationId) return;
+          quoteCopy.textContent = "";
+          quoteCopy.classList.remove("is-erasing");
+          quote.classList.remove("is-erasing");
+          index = 0;
+          quoteTimer = setTimeout(typeNextGrapheme, 160);
+        }, 360);
+      }, 2000);
+    }
+
+    typeNextGrapheme();
   }
 
   const savedTheme = localStorage.getItem("dbc-theme") || "dark";
@@ -128,6 +186,11 @@ document.addEventListener("DOMContentLoaded", () => {
       await copyText(button.dataset.copy);
       showToast(document.documentElement.lang === "en" ? "Copied!" : "Copied!");
     });
+  });
+
+  document.querySelector(".contact-link.viber").addEventListener("click", () => {
+    void copyText("0942100916");
+    showToast("Viber နံပါတ် Copy ကူးပြီးပါပြီ");
   });
 
   document.getElementById("shareLink").addEventListener("click", async () => {
@@ -281,7 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("showQr").addEventListener("click", () => {
     const currentUrl = "https://daw-aye-thazin.vercel.app";
     qrUrl.textContent = currentUrl;
-    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=224x224&margin=4&data=${encodeURIComponent(currentUrl)}`;
+    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=224x224&margin=12&data=${encodeURIComponent(currentUrl)}`;
     openModal(qrModal);
   });
 

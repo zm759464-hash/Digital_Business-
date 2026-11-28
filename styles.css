@@ -373,6 +373,7 @@ p {
 
 .quote {
   position: relative;
+  min-height: 166px;
   margin: 0 16px 18px;
   padding: 22px 18px 18px 38px;
   border: 1px solid rgba(215,181,109,.18);
@@ -385,7 +386,38 @@ p {
   color: #edf2f7;
   font-size: 13px;
   line-height: 1.9;
-  text-align: justify;
+  text-align: left;
+}
+
+.quote-copy {
+  transition: opacity .36s ease;
+}
+
+.quote-copy.is-erasing {
+  opacity: 0;
+}
+
+.writing-cursor {
+  display: inline-block;
+  margin-left: .12em;
+  font-size: .88em;
+  vertical-align: -.1em;
+  transform-origin: 75% 85%;
+  animation: pencilWrite .52s ease-in-out infinite alternate;
+  transition: opacity .36s ease;
+}
+
+.quote.is-erasing .writing-cursor {
+  opacity: 0;
+}
+
+@keyframes pencilWrite {
+  from {
+    transform: translateY(1px) rotate(-12deg);
+  }
+  to {
+    transform: translateY(-2px) rotate(5deg);
+  }
 }
 
 .quote-mark {
@@ -796,13 +828,13 @@ p {
 }
 
 .qr-code {
-  width: 248px;
+  width: 256px;
   max-width: 100%;
   aspect-ratio: 1;
   margin: 0 auto 14px;
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: 16px;
   border-radius: 16px;
   background: white;
 }
@@ -810,7 +842,8 @@ p {
 .qr-code canvas,
 .qr-code img {
   width: 224px !important;
-  height: 224px !important;
+  height: auto !important;
+  aspect-ratio: 1;
   max-width: 100%;
   display: block;
 }
@@ -1202,6 +1235,10 @@ body[data-theme="light"] .card {
     padding-inline: 14px;
   }
 
+  .quote {
+    min-height: 194px;
+  }
+
   .subject-pill {
     grid-template-columns: 38px 1fr;
   }
@@ -1241,6 +1278,7 @@ body[data-theme="light"] .card {
   .profile-section .school,
   .profile-section .subject-pill,
   .quote,
+  .writing-cursor,
   .contact-grid,
   .gallery-section,
   .card-actions,
