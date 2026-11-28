@@ -452,13 +452,25 @@ p {
 }
 
 .writing-cursor {
+  position: relative;
   display: inline-block;
-  margin-left: .12em;
-  font-size: .88em;
-  vertical-align: -.1em;
-  transform-origin: 75% 85%;
-  animation: pencilWrite .52s ease-in-out infinite alternate;
+  width: .12em;
+  height: 1.2em;
+  margin-left: .05em;
+  vertical-align: -.25em;
   transition: opacity .36s ease;
+}
+
+.writing-cursor svg {
+  position: absolute;
+  left: -.55em;
+  bottom: 0;
+  width: 1.2em;
+  height: 1.2em;
+  transform-origin: 50% 87.5%;
+  animation: pencilWrite .52s ease-in-out infinite alternate;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgba(201,133,141,.35));
 }
 
 .quote.is-erasing .writing-cursor {
@@ -467,10 +479,10 @@ p {
 
 @keyframes pencilWrite {
   from {
-    transform: translateY(1px) rotate(-32deg);
+    transform: rotate(42deg);
   }
   to {
-    transform: translateY(-2px) rotate(-22deg);
+    transform: translate(1px, -1px) rotate(48deg);
   }
 }
 
@@ -1362,7 +1374,7 @@ body[data-theme="light"] .card {
   .profile-section .school,
   .profile-section .subject-pill,
   .quote,
-  .writing-cursor,
+  .writing-cursor svg,
   .contact-grid,
   .gallery-section,
   .card-actions,
