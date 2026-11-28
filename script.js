@@ -339,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("showQr").addEventListener("click", () => {
     const currentUrl = "https://daw-aye-thazin.vercel.app";
     qrUrl.textContent = currentUrl;
-    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=224x224&ecc=Q&qzone=4&margin=12&data=${encodeURIComponent(currentUrl)}`;
+    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&ecc=L&color=000000&bgcolor=FFFFFF&margin=24&qzone=4&format=png&data=${encodeURIComponent(currentUrl)}`;
     openModal(qrModal);
   });
 
