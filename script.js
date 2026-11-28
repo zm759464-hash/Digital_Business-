@@ -188,11 +188,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.querySelector(".contact-link.viber").addEventListener("click", () => {
-    void copyText("0942100916");
-    showToast("Viber နံပါတ် Copy ကူးပြီးပါပြီ");
-  });
-
   document.getElementById("shareLink").addEventListener("click", async () => {
     const shareData = {
       title: "ဒေါ်အေးသဇင် | Digital Business Card",
@@ -324,7 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "N:Thazin;Aye;Daw;;;",
       "ORG:ထ(ခွဲ)လ(၈) မရမ်းကုန်း",
       "TITLE:မူလတန်းပြ",
-      "TEL;TYPE=CELL,VOICE:0942100916",
+      "TEL;TYPE=CELL,VOICE:09421009616",
       "EMAIL;TYPE=INTERNET:tz61778@gmail.com",
       "ADR;TYPE=WORK:;;ထ(ခွဲ)လ(၈) မရမ်းကုန်း;;;;",
       "END:VCARD"
@@ -344,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("showQr").addEventListener("click", () => {
     const currentUrl = "https://daw-aye-thazin.vercel.app";
     qrUrl.textContent = currentUrl;
-    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=224x224&margin=12&data=${encodeURIComponent(currentUrl)}`;
+    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=224x224&ecc=Q&qzone=4&margin=12&data=${encodeURIComponent(currentUrl)}`;
     openModal(qrModal);
   });
 
