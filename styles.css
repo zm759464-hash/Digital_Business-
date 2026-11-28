@@ -80,9 +80,63 @@ a {
 .utility-controls {
   position: fixed;
   z-index: 90;
-  top: 14px;
-  right: 14px;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 64px;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px clamp(12px, 3vw, 32px);
+  border-bottom: 1px solid rgba(239,193,200,.22);
+  background: rgba(23,8,23,.9);
+  box-shadow: 0 8px 22px rgba(23,8,23,.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.brand-lockup {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rose-gold-light);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(239,193,200,.44);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(239,193,200,.2), rgba(201,133,141,.12));
+  box-shadow: 0 5px 16px rgba(201,133,141,.18), inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.brand-mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.brand-name {
+  overflow: hidden;
+  color: #fff0f2;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(12px, 1.15vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.utility-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
@@ -1137,6 +1191,12 @@ body[data-theme="light"] .card {
   }
 }
 
+@media (min-width: 769px) {
+  .page-shell {
+    padding-top: 88px;
+  }
+}
+
 @media (max-width: 768px) {
   .page-shell {
     max-width: 100%;
@@ -1168,22 +1228,38 @@ body[data-theme="light"] .card {
   }
 
   .utility-controls {
-    top: 0;
-    right: 0;
-    left: 0;
     min-height: 54px;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 8px;
-    background: rgba(23,8,23,.9);
-    border-bottom: 1px solid rgba(239,193,200,.22);
-    box-shadow: 0 8px 22px rgba(23,8,23,.18);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    gap: 6px;
+    padding: 7px 10px;
+  }
+
+  .brand-lockup {
+    gap: 6px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 10px;
+  }
+
+  .brand-mark svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-name {
+    font-size: clamp(9px, 3.2vw, 12px);
+  }
+
+  .utility-actions {
+    gap: 5px;
   }
 
   .utility-button {
     height: 38px;
+    padding-inline: 9px;
   }
 
   .profile-section {
@@ -1233,6 +1309,14 @@ body[data-theme="light"] .card {
 
   .profile-section {
     padding-inline: 14px;
+  }
+
+  .utility-controls {
+    padding-inline: 8px;
+  }
+
+  .brand-name {
+    font-size: clamp(9px, 3vw, 10px);
   }
 
   .quote {
